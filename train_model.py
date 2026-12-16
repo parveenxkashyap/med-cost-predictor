@@ -32,7 +32,8 @@ def main():
     print("R2 score:", score)
 
     filename = "medical_insurance_cost_predictor.sav"
-    pickle.dump(model, open(filename, "wb"))
+    with open(filename, "wb") as f:
+        pickle.dump(model, f)
     print("Saved model to:", filename)
 
     input_data = (19, 0, 27.9, 0, 1, 3)
